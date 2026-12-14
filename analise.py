@@ -470,8 +470,8 @@ def calcular_numeros(r, temporada, regiao):
         f"({t['temp_pct']}%, {t['temp_n']} clientes) do que quem entrou nos outros meses ({t['fora_pct']}%, "
         f"{t['fora_n']} clientes). A diferença de {t['temp_dif']} pontos tem intervalo de confiança de 95% de "
         f"{t['temp_ic_baixo']} a {t['temp_ic_alto']} pontos e p-valor {t['temp_p']} (teste de duas proporções). "
-        f"O recorte de fim de ano foi escolhido depois de olhar o gráfico, então vale como pista a confirmar "
-        f"em outro ano, não como prova. "
+        f"Escolhi o recorte de fim de ano depois de olhar o gráfico, e ele cobre um ano só: "
+        f"é uma pista a confirmar em outro ano. "
         f"Entre Reino Unido ({t['reg_uk_pct']}%) e outros países ({t['reg_outros_pct']}%) a diferença não é "
         f"clara: p-valor {t['reg_p']}, com o intervalo passando pelo zero.",
         f"Clientes: no RFM, os Campeões são {t['campeoes_pct_clientes']}% dos clientes e "
@@ -591,7 +591,7 @@ def main():
         encoding="utf-8")
     (RESULTADOS / "conclusoes.md").write_text(
         "## Conclusões\n\n" + "\n".join(f"{i}. {c}" for i, c in enumerate(conclusoes, start=1))
-        + "\n\n## O que eu faria\n\n" + "\n".join(f"{i}. {c}" for i, c in enumerate(recomendacoes, start=1))
+        + "\n\n## O que eu testaria na loja\n\n" + "\n".join(f"{i}. {c}" for i, c in enumerate(recomendacoes, start=1))
         + "\n", encoding="utf-8")
     if (PASTA / "painel_modelo.html").exists():
         gerar_painel(t, por_grupo, conclusoes, recomendacoes, r)
@@ -603,7 +603,7 @@ def main():
     print("\nConclusões")
     for i, c in enumerate(conclusoes, start=1):
         print(f"  {i}. {c}")
-    print("\nO que eu faria")
+    print("\nO que eu testaria na loja")
     for i, c in enumerate(recomendacoes, start=1):
         print(f"  {i}. {c}")
     print("\nPronto: graficos/, resultados/, linkedin-imagem.png e painel.html atualizados.")
