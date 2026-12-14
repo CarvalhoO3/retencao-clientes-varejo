@@ -5,29 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Retenção de clientes num varejo online | Luan Carvalho</title>
 <meta name="description" content="Painel com $clientes clientes de um varejo online do Reino Unido ($periodo): coortes de retenção, recompra em 90 dias, RFM e curva ABC, em libras.">
-<meta name="theme-color" content="#ECEEE9">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='16' width='6' height='12' fill='%2318202D'/%3E%3Crect x='13' y='9' width='6' height='19' fill='%23F2C230'/%3E%3Crect x='22' y='4' width='6' height='24' fill='%2318202D'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
+<meta name="theme-color" content="#F4EEE4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='16' width='6' height='12' fill='%230F6460'/%3E%3Crect x='13' y='9' width='6' height='19' fill='%23EE9A5D'/%3E%3Crect x='22' y='4' width='6' height='24' fill='%232A1E17'/%3E%3C/svg%3E">
 <style>
-/* Mesma família visual do portfólio (carvalhoo3.github.io): papel frio, tinta grafite,
-   cobalto para ação e marca-texto amarelo só no dado que importa.
+/* Identidade deste estudo de caso: papel creme, tinta café, títulos em serifa do sistema,
+   petróleo para ação e escala, damasco só no dado que importa. Nenhuma fonte baixada.
    Detalhe próprio deste painel: a tabela de calor das coortes e a faixa "de cada 100 clientes novos". */
 :root {
-  --papel: #ECEEE9;
-  --papel-2: #E1E5DE;
-  --folha: #F7F8F5;
-  --tinta: #18202D;
-  --grafite: #475163;
-  --linha: rgba(24, 32, 45, 0.16);
-  --linha-forte: rgba(24, 32, 45, 0.32);
-  --cobalto: #2B45D8;
-  --cobalto-escuro: #1F34AE;
-  --marca-texto: #F2C230;
-  --abaixo: #7D8696;
+  --papel: #F4EEE4;
+  --papel-2: #E8DFD1;
+  --folha: #FBF8F2;
+  --tinta: #2A1E17;
+  --grafite: #5E4E42;
+  --linha: rgba(42, 30, 23, 0.16);
+  --linha-forte: rgba(42, 30, 23, 0.32);
+  --petroleo: #0F6460;
+  --petroleo-escuro: #0A4A47;
+  --marca-texto: #EE9A5D;
+  --abaixo: #8C7E72;
 
-  --fonte: "Schibsted Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --fonte: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --fonte-titulo: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --texto: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
   --pequeno: 0.875rem;
   --mini: 0.8125rem;
@@ -53,10 +51,10 @@ body {
 /* números tabulares só onde os valores se alinham (nesta fonte a pontuação também fica larga) */
 td.num { font-variant-numeric: tabular-nums; }
 ::selection { background: var(--marca-texto); color: var(--tinta); }
-a { color: var(--cobalto); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
-a:hover { color: var(--cobalto-escuro); text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid var(--cobalto); outline-offset: 3px; border-radius: 2px; }
-h1, h2, h3 { margin: 0; line-height: 1.08; font-weight: 750; letter-spacing: -0.025em; text-wrap: balance; }
+a { color: var(--petroleo); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { color: var(--petroleo-escuro); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--petroleo); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3 { margin: 0; line-height: 1.1; font-family: var(--fonte-titulo); font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
 p { margin: 0 0 1em; max-width: 64ch; text-wrap: pretty; }
 .pular { position: absolute; left: 1rem; top: -4rem; z-index: 30; background: var(--tinta); color: var(--papel); padding: 0.75rem 1rem; text-decoration: none; }
 .pular:focus { top: 1rem; color: var(--papel); }
@@ -76,7 +74,7 @@ p { margin: 0 0 1em; max-width: 64ch; text-wrap: pretty; }
 .marca small { font-size: 1em; font-weight: 500; color: var(--grafite); }
 .cabecalho nav ul { display: flex; margin: 0; padding: 0; list-style: none; }
 .cabecalho nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.7rem; color: var(--tinta); text-decoration: none; font-size: var(--pequeno); font-weight: 550; }
-.cabecalho nav a:hover { color: var(--cobalto); text-decoration: underline; }
+.cabecalho nav a:hover { color: var(--petroleo); text-decoration: underline; }
 .nav-secao { display: none; }
 @media (min-width: 52rem) { .nav-secao { display: list-item; } }
 @media (max-width: 24rem) { .marca small { display: none; } }
@@ -86,7 +84,7 @@ p { margin: 0 0 1em; max-width: 64ch; text-wrap: pretty; }
 /* Topo */
 .topo { padding: clamp(2rem, 1.5rem + 3vw, 4rem) 0 0; }
 .sobrelinha { margin: 0 0 0.9rem; font-size: var(--pequeno); font-weight: 600; color: var(--grafite); }
-.topo h1 { font-size: var(--display); letter-spacing: -0.045em; line-height: 0.98; max-width: 20ch; margin-bottom: 1.1rem; }
+.topo h1 { font-size: var(--display); letter-spacing: -0.02em; line-height: 1.02; max-width: 20ch; margin-bottom: 1.1rem; }
 .lide { font-size: clamp(1.0625rem, 0.95rem + 0.6vw, 1.3125rem); line-height: 1.45; max-width: 52ch; }
 .grifo {
   background: linear-gradient(transparent 58%, var(--marca-texto) 58%, var(--marca-texto) 92%, transparent 92%);
@@ -100,12 +98,12 @@ p { margin: 0 0 1em; max-width: 64ch; text-wrap: pretty; }
 .faixa > span { display: block; height: 100%; }
 .p-resolveu { background: var(--marca-texto); }
 .p-nao { background: var(--tinta); }
-.p-silencio { background: repeating-linear-gradient(135deg, var(--papel-2) 0 6px, #C5CBC0 6px 8px); box-shadow: inset 0 0 0 1px var(--linha); }
+.p-silencio { background: repeating-linear-gradient(135deg, var(--papel-2) 0 6px, #CFC3B2 6px 8px); box-shadow: inset 0 0 0 1px var(--linha); }
 @keyframes crescer { from { transform: scaleX(0); } to { transform: none; } }
 .faixa-legenda { display: grid; gap: 0.75rem 1.5rem; margin: 1rem 0 0; padding: 0; list-style: none; }
 .faixa-legenda li { display: grid; grid-template-columns: 0.9rem 1fr; gap: 0.6rem; align-items: start; font-size: var(--pequeno); color: var(--grafite); line-height: 1.4; }
 .faixa-legenda i { width: 0.9rem; height: 0.9rem; border-radius: 2px; margin-top: 0.35rem; }
-.faixa-legenda b { display: block; font-size: 1.375rem; color: var(--tinta); letter-spacing: -0.02em; line-height: 1.15; }
+.faixa-legenda b { display: block; font-family: var(--fonte-titulo); font-size: 1.375rem; color: var(--tinta); letter-spacing: -0.02em; line-height: 1.15; }
 .cem-nota { margin: 1.1rem 0 0; padding-top: 1rem; border-top: 1px solid var(--linha); font-size: var(--pequeno); color: var(--grafite); max-width: none; }
 .cem-nota strong { color: var(--tinta); }
 @media (min-width: 40rem) { .faixa-legenda { grid-template-columns: repeat(3, 1fr); } }
@@ -114,13 +112,13 @@ p { margin: 0 0 1em; max-width: 64ch; text-wrap: pretty; }
 .indicadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr)); margin: 2rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--linha); }
 .indicadores li { display: grid; gap: 0.3rem; align-content: start; padding: 1.25rem 1.25rem 1.25rem 0; border-bottom: 1px solid var(--linha); }
 .ind-rotulo { font-size: var(--pequeno); font-weight: 600; color: var(--grafite); }
-.ind-valor { font-size: var(--numero); font-weight: 750; letter-spacing: -0.04em; line-height: 1; }
+.ind-valor { font-family: var(--fonte-titulo); font-size: var(--numero); font-weight: 700; letter-spacing: -0.01em; line-height: 1; }
 .ind-valor small { font-size: 0.5em; letter-spacing: 0; font-weight: 600; margin-left: 0.15em; }
 .ind-contexto { font-size: var(--mini); color: var(--grafite); line-height: 1.45; max-width: 28ch; }
 
 /* Seções: pergunta e resposta à esquerda, a prova à direita */
 .secao { display: grid; gap: 1.25rem 2.5rem; padding-top: var(--espaco-secao); }
-.secao-cabeca .num { display: block; font-size: var(--pequeno); font-weight: 700; color: var(--cobalto); margin-bottom: 0.5rem; }
+.secao-cabeca .num { display: block; font-size: var(--pequeno); font-weight: 700; color: var(--petroleo); margin-bottom: 0.5rem; }
 .secao-cabeca h2 { font-size: var(--titulo); margin-bottom: 0.9rem; }
 .resposta { font-size: 1.0625rem; line-height: 1.5; max-width: 38ch; }
 .secao-cabeca .apoio { font-size: var(--pequeno); color: var(--grafite); max-width: 40ch; }
@@ -147,7 +145,7 @@ p { margin: 0 0 1em; max-width: 64ch; text-wrap: pretty; }
 .chip:active { transform: scale(0.97); }
 .chip[aria-pressed="true"] { background: var(--tinta); border-color: var(--tinta); color: var(--papel); }
 .opcao { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; font-size: var(--mini); color: var(--grafite); cursor: pointer; }
-.opcao input { width: 1.1rem; height: 1.1rem; accent-color: var(--cobalto); margin: 0; }
+.opcao input { width: 1.1rem; height: 1.1rem; accent-color: var(--petroleo); margin: 0; }
 .campo { display: grid; gap: 0.35rem; min-width: 0; }
 .campo label { font-size: var(--mini); font-weight: 650; color: var(--grafite); }
 select, input[type="search"] {
@@ -171,7 +169,7 @@ button.barra { cursor: pointer; }
 .barra.ativa .barra-nome { font-weight: 700; }
 .barra-nome { grid-column: 1 / -1; font-size: var(--mini); line-height: 1.3; }
 .barra-trilho { position: relative; height: 0.85rem; }
-.barra-cheia { position: absolute; inset: 0 auto 0 0; width: 100%; border-radius: 0 3px 3px 0; background: var(--cobalto); transform-origin: left; transition: transform 520ms var(--saida), background-color var(--rapido); }
+.barra-cheia { position: absolute; inset: 0 auto 0 0; width: 100%; border-radius: 0 3px 3px 0; background: var(--petroleo); transform-origin: left; transition: transform 520ms var(--saida), background-color var(--rapido); }
 .barra-cheia.abaixo { background: var(--abaixo); }
 .barra-cheia.marcada { background: var(--marca-texto); box-shadow: inset 0 0 0 1.5px var(--tinta); }
 .barra-media { position: absolute; top: -0.3rem; bottom: -0.3rem; width: 0; border-left: 2px dashed var(--tinta); }
@@ -189,7 +187,7 @@ button.barra { cursor: pointer; }
 .colunas { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; align-items: end; height: 15rem; margin: 0; padding: 1.5rem 0 0; list-style: none; border-bottom: 1px solid var(--linha-forte); }
 .coluna { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; border-radius: 3px 3px 0 0; }
 .coluna:hover .coluna-cheia, .coluna:focus-visible .coluna-cheia { filter: brightness(1.2); }
-.coluna-cheia { width: 100%; height: 100%; background: var(--cobalto); border-radius: 3px 3px 0 0; transform-origin: bottom; transition: transform 520ms var(--saida); }
+.coluna-cheia { width: 100%; height: 100%; background: var(--petroleo); border-radius: 3px 3px 0 0; transform-origin: bottom; transition: transform 520ms var(--saida); }
 .coluna-cheia.fora { background: var(--abaixo); }
 .coluna-valor { position: absolute; left: 50%; transform: translateX(-50%); font-size: 0.6875rem; font-weight: 700; white-space: nowrap; }
 .coluna-valor.esconde-celular { display: none; }
@@ -201,7 +199,7 @@ button.barra { cursor: pointer; }
 .dica {
   position: fixed; z-index: 40; left: 0; top: 0; pointer-events: none; max-width: min(18rem, calc(100vw - 2rem));
   padding: 0.6rem 0.75rem; border-radius: var(--raio); background: var(--tinta); color: var(--papel);
-  font-size: var(--mini); line-height: 1.45; box-shadow: 0 8px 24px rgba(24, 32, 45, 0.22);
+  font-size: var(--mini); line-height: 1.45; box-shadow: 0 8px 24px rgba(42, 30, 23, 0.22);
   opacity: 0; transition: opacity 120ms;
 }
 .dica.visivel { opacity: 1; }
@@ -215,7 +213,7 @@ button.barra { cursor: pointer; }
 @media (min-width: 75rem) { .cartoes { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 @media (max-width: 30rem) { .cartoes { grid-template-columns: 1fr 1fr; } .cartoes li:first-child { grid-column: 1 / -1; } }
 .c-rotulo { display: block; font-size: var(--mini); color: var(--grafite); line-height: 1.3; }
-.c-valor { display: block; font-size: 1.5rem; font-weight: 750; letter-spacing: -0.03em; line-height: 1.2; margin: 0.2rem 0; }
+.c-valor { display: block; font-family: var(--fonte-titulo); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; margin: 0.2rem 0; }
 .c-geral { display: block; font-size: 0.75rem; color: var(--grafite); line-height: 1.4; }
 .sinal { font-weight: 700; color: var(--tinta); }
 .ranking { font-size: var(--pequeno); color: var(--grafite); margin: 0 0 1rem; max-width: none; }
@@ -235,13 +233,13 @@ tbody tr:hover { background: var(--papel); }
 td.nome { min-width: 9rem; }
 td.mini-barra { min-width: 6.5rem; font-weight: 650; }
 .trilho { position: relative; display: block; height: 0.5rem; margin-top: 0.3rem; background: var(--papel-2); border-radius: 2px; }
-.trilho > span { position: absolute; inset: 0 auto 0 0; border-radius: 2px; background: var(--cobalto); }
+.trilho > span { position: absolute; inset: 0 auto 0 0; border-radius: 2px; background: var(--petroleo); }
 .trilho > span.abaixo { background: var(--abaixo); }
 .trilho > i { position: absolute; top: -3px; bottom: -3px; border-left: 2px solid var(--tinta); }
 .vazio { padding: 1.5rem 0.75rem; text-align: center; color: var(--grafite); }
 .nota-tabela { margin: 0.75rem 0 0; font-size: 0.75rem; color: var(--grafite); max-width: none; }
 details.ver-tabela { margin-top: 1.25rem; border-top: 1px solid var(--linha); }
-details.ver-tabela summary { display: flex; align-items: center; min-height: 44px; font-size: var(--pequeno); font-weight: 600; color: var(--cobalto); cursor: pointer; }
+details.ver-tabela summary { display: flex; align-items: center; min-height: 44px; font-size: var(--pequeno); font-weight: 600; color: var(--petroleo); cursor: pointer; }
 details.ver-tabela summary:hover { text-decoration: underline; }
 
 /* Imagens de reserva: aparecem só sem JavaScript */
@@ -264,8 +262,8 @@ details.ver-tabela summary:hover { text-decoration: underline; }
 }
 .botao:hover { background: var(--tinta); color: var(--papel); text-decoration: none; }
 .botao:active { transform: scale(0.97); }
-.botao-principal { background: var(--cobalto); border-color: var(--cobalto); color: #fff; }
-.botao-principal:hover { background: var(--cobalto-escuro); border-color: var(--cobalto-escuro); color: #fff; }
+.botao-principal { background: var(--petroleo); border-color: var(--petroleo); color: #fff; }
+.botao-principal:hover { background: var(--petroleo-escuro); border-color: var(--petroleo-escuro); color: #fff; }
 
 .rodape { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; margin-top: var(--espaco-secao); padding: 1.5rem 0 2rem; border-top: 1px solid var(--linha); color: var(--grafite); font-size: var(--mini); }
 .rodape p { margin: 0; max-width: 70ch; }
@@ -291,7 +289,7 @@ details.ver-tabela summary:hover { text-decoration: underline; }
 .filtro-rotulo { font-size: var(--mini); font-weight: 650; color: var(--grafite); margin-right: 0.25rem; }
 .filtro-nota { margin: 0; font-size: var(--mini); color: var(--grafite); max-width: none; }
 @media (max-width: 40rem) { .filtro-nota, .filtro-rotulo { display: none; } .filtro .chip { padding: 0 0.6rem; } }
-.cem-sub { display: block; margin-top: 0.3rem; font-size: var(--pequeno); font-weight: 500; letter-spacing: 0; color: var(--grafite); }
+.cem-sub { display: block; font-family: var(--fonte); margin-top: 0.3rem; font-size: var(--pequeno); font-weight: 500; letter-spacing: 0; color: var(--grafite); }
 
 /* Tabela de calor */
 .calor-rolagem { overflow: auto; max-height: 54rem; border: 1px solid var(--linha); border-radius: 4px; background: var(--folha); }
@@ -315,16 +313,16 @@ table.calor { width: auto; min-width: 100%; border-collapse: separate; border-sp
 #cartoes-valor li:first-child { grid-column: auto; }
 @media (max-width: 40rem) { .eixo li.esconde-celular { visibility: hidden; } }
 .escala { display: flex; align-items: center; gap: 0.6rem; margin: 0.9rem 0 0; font-size: var(--mini); color: var(--grafite); }
-.escala-barra { flex: 0 1 14rem; height: 0.7rem; border-radius: 2px; background: linear-gradient(90deg, rgb(238,240,251), rgb(154,168,238), rgb(43,69,216), rgb(20,34,122)); }
+.escala-barra { flex: 0 1 14rem; height: 0.7rem; border-radius: 2px; background: linear-gradient(90deg, rgb(234,244,241), rgb(140,196,187), rgb(15,100,96), rgb(6,52,50)); }
 
 /* Colunas: destaque, média e pilhas */
 .colunas { position: relative; }
-.coluna-cheia.destaque { background: var(--marca-texto); box-shadow: inset 0 0 0 1px rgba(24, 32, 45, 0.35); }
+.coluna-cheia.destaque { background: var(--marca-texto); box-shadow: inset 0 0 0 1px rgba(42, 30, 23, 0.35); }
 .coluna-media { position: absolute; left: 0; right: 0; height: 0; border-top: 2px dashed var(--tinta); pointer-events: none; }
 .pilha { justify-content: flex-end; }
 .pilha-caixa { display: flex; flex-direction: column-reverse; gap: 2px; width: 100%; transform-origin: bottom; transition: transform 520ms var(--saida); }
 .pilha-parte { display: block; min-height: 0; }
-.pilha-parte.p-azul { background: var(--cobalto); }
+.pilha-parte.p-azul { background: var(--petroleo); }
 .pilha-parte.p-cinza { background: var(--abaixo); border-radius: 3px 3px 0 0; }
 .coluna.pilha:hover .pilha-caixa, .coluna.pilha:focus-visible .pilha-caixa { filter: brightness(1.15); }
 .eixo { font-size: 0.625rem; }
@@ -345,11 +343,11 @@ table.calor { width: auto; min-width: 100%; border-collapse: separate; border-sp
 .curva .grade { stroke: var(--linha); stroke-width: 1; }
 .curva .rot-eixo { font-size: 12px; fill: var(--grafite); font-family: var(--fonte); }
 .curva .rot-forte { font-size: 13px; font-weight: 700; fill: var(--tinta); font-family: var(--fonte); }
-.curva .linha-curva { fill: none; stroke: var(--cobalto); stroke-width: 2.5; }
+.curva .linha-curva { fill: none; stroke: var(--petroleo); stroke-width: 2.5; }
 .curva .area-a { fill: var(--marca-texto); opacity: 0.45; }
 .curva .ref { stroke: var(--tinta); stroke-width: 1.5; stroke-dasharray: 4 4; }
 .curva .mira { stroke: var(--tinta); stroke-width: 1; }
-.curva .ponto { fill: var(--cobalto); stroke: var(--folha); stroke-width: 2; }
+.curva .ponto { fill: var(--petroleo); stroke: var(--folha); stroke-width: 2; }
 .classes { display: grid; gap: 0.4rem; margin: 1rem 0 1.5rem; padding: 0; list-style: none; font-size: var(--mini); color: var(--grafite); }
 .classes li { display: flex; align-items: center; gap: 0.6rem; }
 .classes b { color: var(--tinta); }
@@ -361,7 +359,7 @@ table.calor { width: auto; min-width: 100%; border-collapse: separate; border-sp
 td.produto { min-width: 14rem; }
 td .codigo { color: var(--grafite); font-size: 0.75rem; }
 
-.apoio.teste { padding: 0.75rem 0.9rem; border-left: 3px solid var(--cobalto); background: var(--folha); border-radius: 0 4px 4px 0; }
+.apoio.teste { padding: 0.75rem 0.9rem; border-left: 3px solid var(--petroleo); background: var(--folha); border-radius: 0 4px 4px 0; }
 
 /* O que eu faria */
 .recomendacoes { margin: 0; padding: 0; list-style: none; counter-reset: rec; display: grid; gap: 0.75rem; }
@@ -375,7 +373,7 @@ td .codigo { color: var(--grafite); font-size: 0.75rem; }
 
 <header class="cabecalho">
   <a class="marca" href="https://carvalhoo3.github.io/" aria-label="Luan Carvalho, voltar ao portfólio">
-    <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="16" width="6" height="12" fill="currentColor"/><rect x="13" y="9" width="6" height="19" fill="#F2C230"/><rect x="22" y="4" width="6" height="24" fill="currentColor"/></svg>
+    <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="16" width="6" height="12" fill="currentColor"/><rect x="13" y="9" width="6" height="19" fill="#EE9A5D"/><rect x="22" y="4" width="6" height="24" fill="currentColor"/></svg>
     <span>Luan Carvalho <small>· estudo de caso</small></span>
   </a>
   <nav aria-label="Seções do painel">
@@ -402,7 +400,7 @@ td .codigo { color: var(--grafite); font-size: 0.75rem; }
 
 <main id="conteudo" class="miolo">
   <section class="topo" aria-labelledby="titulo">
-    <p class="sobrelinha">Estudo de caso · uma loja online de presentes no Reino Unido, $periodo · valores em libras (£)</p>
+    <p class="sobrelinha">Caso de uma loja online de presentes do Reino Unido, $periodo, com valores em libras (£)</p>
     <h1 id="titulo">Quantos clientes voltam a comprar, e quanto isso vale</h1>
     <p class="lide">Analisei <span data-n="pedidos">$pedidos</span> pedidos de <span data-n="clientes">$clientes</span> clientes de uma loja online de presentes, com muitos clientes atacadistas. <span class="grifo">De cada 100 clientes novos, <span data-n="pct_90d">$pct_90d</span> voltam a comprar em até 90 dias</span>, e quem volta deixa em média <span data-n="vezes">$vezes</span> vezes mais que quem compra uma vez só.</p>
 
@@ -418,7 +416,7 @@ td .codigo { color: var(--grafite); font-size: 0.75rem; }
         <li><i class="p-nao"></i><span><b data-n="pct_depois">$pct_depois</b> voltaram, mas só depois de 90 dias</span></li>
         <li><i class="p-silencio"></i><span><b data-n="pct_nunca">$pct_nunca</b> não voltaram até o fim da base</span></li>
       </ul>
-      <p class="cem-nota">Quem volta faz a segunda compra em média <strong><span data-n="dias_ate_voltar">$dias_ate_voltar</span> dias</strong> depois da primeira. "Voltar" é comprar de novo em outro dia.</p>
+      <p class="cem-nota">Intervalo de confiança de 95% para os que voltam em 90 dias: <strong><span data-n="pct_90d_ic_baixo">$pct_90d_ic_baixo</span>% a <span data-n="pct_90d_ic_alto">$pct_90d_ic_alto</span>%</strong>. Quem volta faz a segunda compra em média <strong><span data-n="dias_ate_voltar">$dias_ate_voltar</span> dias</strong> depois da primeira. "Voltar" é comprar de novo em outro dia.</p>
     </div>
 
     <ul class="indicadores" aria-label="Indicadores do período">
@@ -511,7 +509,7 @@ td .codigo { color: var(--grafite); font-size: 0.75rem; }
     <div class="painel">
       <p class="painel-titulo so-com-js" id="rfm-titulo" aria-live="polite"></p>
       <ul class="pares so-com-js" id="graf-rfm"></ul>
-      <div class="legenda-media so-com-js"><span><i style="background: var(--cobalto)"></i>% da receita</span><span><i style="background: var(--abaixo)"></i>% dos clientes</span></div>
+      <div class="legenda-media so-com-js"><span><i style="background: var(--petroleo)"></i>% da receita</span><span><i style="background: var(--abaixo)"></i>% dos clientes</span></div>
       <img class="reserva-img" src="graficos/rfm_segmentos.png" alt="Segmentos RFM: parte dos clientes e da receita" loading="lazy">
       <details class="ver-tabela so-com-js">
         <summary>Ver os segmentos em tabela</summary>
@@ -574,7 +572,7 @@ td .codigo { color: var(--grafite); font-size: 0.75rem; }
     <div class="secao-cabeca">
       <span class="num">Para o negócio</span>
       <h2 id="s6">O que eu faria</h2>
-      <p class="apoio">Com os números de todos os países. São sugestões para testar com grupo de comparação: a base mostra associação, não causa.</p>
+      <p class="apoio">Com os números de todos os países. São sugestões para testar com grupo de comparação, porque a base sozinha não diz o que provoca a volta do cliente.</p>
     </div>
     <ol class="recomendacoes">
       <li>$recomendacao1</li>
@@ -599,7 +597,7 @@ td .codigo { color: var(--grafite); font-size: 0.75rem; }
         <div><dt>Recompra</dt><dd>Voltar é comprar de novo em outro dia. Na janela de 90 dias só entram clientes com primeira compra de jan/10 a ago/11, que tiveram 90 dias inteiros para voltar.</dd></div>
         <div><dt>RFM</dt><dd>Recência em quintis (5 = comprou há menos tempo) e frequência em faixas fixas (1, 2, 3 a 4, 5 a 9, 10 ou mais dias de compra). Campeões: R e F 4 ou 5. Fiéis: R e F 3 ou mais. Novos ou promissores: R 4 ou 5 e F até 2. Em risco: R até 2 e F 3 ou mais. Perdidos: R e F até 2. Precisam de atenção: o resto.</dd></div>
         <div><dt>Região</dt><dd>País da primeira compra do cliente. O Reino Unido tem $pct_clientes_uk% dos clientes e $pct_receita_uk% da receita.</dd></div>
-        <div><dt>Cuidados</dt><dd>Cancelamentos parciais não casam com a venda original, então a receita pode ficar um pouco alta. Coortes mais novas tiveram menos tempo para voltar. Clientes atacadistas puxam as médias para cima. O teste estatístico mede diferença entre grupos, não causa.</dd></div>
+        <div><dt>Limites</dt><dd>Cancelamentos parciais não casam com a venda original, então a receita pode ficar um pouco alta. Coortes mais novas tiveram menos tempo para voltar. Clientes atacadistas puxam as médias para cima. O teste estatístico compara grupos e sozinho não explica por que um voltou mais que o outro.</dd></div>
       </dl>
       <div class="acoes">
         <a class="botao botao-principal" href="https://github.com/CarvalhoO3/retencao-clientes-varejo">Ver o código no GitHub</a>
@@ -724,7 +722,7 @@ td .codigo { color: var(--grafite); font-size: 0.75rem; }
   }
   var LEG_MEDIA = function (fmt, maior) {
     return [
-      { cor: "var(--cobalto)", texto: maior === false ? "mais rápido que a média" : "acima da média geral" },
+      { cor: "var(--petroleo)", texto: maior === false ? "mais rápido que a média" : "acima da média geral" },
       { cor: "var(--abaixo)", texto: maior === false ? "mais lento que a média" : "abaixo da média geral" },
       { classe: "tracejado", texto: "média geral: " + fmt }
     ];
@@ -834,7 +832,7 @@ td .codigo { color: var(--grafite); font-size: 0.75rem; }
   }
 
   // ---------- 1. tabela de calor ----------
-  var PARADAS = [[238, 240, 251], [154, 168, 238], [43, 69, 216], [20, 34, 122]];
+  var PARADAS = [[234, 244, 241], [140, 196, 187], [15, 100, 96], [6, 52, 50]];
   function corCalor(f) {
     f = Math.max(0, Math.min(1, f));
     var pos = f * (PARADAS.length - 1), i = Math.min(Math.floor(pos), PARADAS.length - 2), r = pos - i;
@@ -844,11 +842,11 @@ td .codigo { color: var(--grafite); font-size: 0.75rem; }
     var c = rgb.map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
     return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
   }
-  var L_TINTA = luminancia([24, 32, 45]);
+  var L_TINTA = luminancia([42, 30, 23]);
   function textoSobre(rgb) {
     var l = luminancia(rgb);
     var contraBranco = 1.05 / (l + 0.05), contraTinta = (l + 0.05) / (L_TINTA + 0.05);
-    return contraBranco > contraTinta ? "#fff" : "#18202D";
+    return contraBranco > contraTinta ? "#fff" : "#2A1E17";
   }
   var estadoCalor = { medida: "pct", dez09: true };
   var tabCalor = document.getElementById("calor");
@@ -929,7 +927,7 @@ td .codigo { color: var(--grafite); font-size: 0.75rem; }
       };
     }), media);
     legenda(document.getElementById("rec-legenda"), [
-      { cor: "var(--cobalto)", texto: "mês de entrada" },
+      { cor: "var(--petroleo)", texto: "mês de entrada" },
       { cor: "var(--marca-texto)", texto: "entrada de outubro a dezembro" },
       { classe: "tracejado", texto: "geral: " + pct(media) }
     ]);
@@ -957,7 +955,7 @@ td .codigo { color: var(--grafite); font-size: 0.75rem; }
                  "Clientes novos: " + librasCurto(m.receita_novos) + " · " + num(m.clientes_novos) + " novos de " + num(m.clientes_ativos) + " ativos"]
         };
       }), "Receita por mês");
-      legenda(document.getElementById("valor-legenda"), [{ cor: "var(--cobalto)", texto: "clientes que já tinham comprado" }, { cor: "var(--abaixo)", texto: "clientes novos no mês" }]);
+      legenda(document.getElementById("valor-legenda"), [{ cor: "var(--petroleo)", texto: "clientes que já tinham comprado" }, { cor: "var(--abaixo)", texto: "clientes novos no mês" }]);
     } else {
       titulo.textContent = "Receita de cada coorte até dez/11, em libras: mês de entrada e meses seguintes";
       desenharPilhas(alvo, D.receitaCoorte[GRUPO].map(function (c, i) {
@@ -968,7 +966,7 @@ td .codigo { color: var(--grafite); font-size: 0.75rem; }
                  "Meses seguintes: " + librasCurto(c.receita_meses_seguintes) + " (" + pct(c.pct_receita_seguintes) + ")", "Mês de entrada: " + librasCurto(c.receita_mes_entrada)]
         };
       }), "Receita por coorte");
-      legenda(document.getElementById("valor-legenda"), [{ cor: "var(--cobalto)", texto: "meses seguintes (quem voltou)" }, { cor: "var(--abaixo)", texto: "mês da primeira compra" }]);
+      legenda(document.getElementById("valor-legenda"), [{ cor: "var(--petroleo)", texto: "meses seguintes (quem voltou)" }, { cor: "var(--abaixo)", texto: "mês da primeira compra" }]);
     }
   }
   alternar(document.getElementById("visao-valor"), function (v) { estadoValor.visao = v; desenharValor(); });

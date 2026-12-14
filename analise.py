@@ -51,19 +51,19 @@ URL = "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip"
 GRUPOS = ["Todos", "Reino Unido", "Outros países"]
 MESES = "jan fev mar abr mai jun jul ago set out nov dez".split()
 
-# mesma família de cores do portfólio
-TINTA = "#18202D"
-GRAFITE = "#475163"
-COBALTO = "#2B45D8"
-CINZA = "#7D8696"
-MARCA = "#F2C230"
-PAPEL = "#F7F8F5"
+# cores próprias deste estudo: papel creme, tinta café, petróleo e damasco
+TINTA = "#2A1E17"
+GRAFITE = "#5E4E42"
+PETROLEO = "#0F6460"
+CINZA = "#8C7E72"
+MARCA = "#EE9A5D"
+PAPEL = "#F4EEE4"
 
 plt.rcParams.update({
     "font.size": 11,
     "axes.spines.top": False,
     "axes.spines.right": False,
-    "axes.edgecolor": "#b0b8c1",
+    "axes.edgecolor": "#C9BCAB",
     "axes.titlesize": 13,
     "axes.titleweight": "bold",
     "axes.titlelocation": "left",
@@ -182,6 +182,14 @@ def teste_duas_proporcoes(x1, n1, x2, n2):
             "ic_alto": float(100 * (dif + 1.96 * erro)), "z": float(z), "p_valor": p_valor}
 
 
+def intervalo_wilson(x, n):
+    """Intervalo de confiança de 95% (Wilson) para uma proporção, em %."""
+    p, z = x / n, 1.96
+    centro = (p + z * z / (2 * n)) / (1 + z * z / n)
+    meia = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return 100 * (centro - meia), 100 * (centro + meia)
+
+
 def testes(r):
     rec = r["05_recompra_90d"]
     t = rec[(rec["grupo"] == "Todos") & (rec["coorte"] != "todas")].copy()
@@ -210,7 +218,7 @@ def salvar(fig, nome):
     plt.close(fig)
 
 
-MAPA = LinearSegmentedColormap.from_list("cobalto", ["#EEF0FB", "#9AA8EE", COBALTO, "#14227A"])
+MAPA = LinearSegmentedColormap.from_list("petroleo", ["#EAF4F1", "#8CC4BB", PETROLEO, "#063432"])
 
 
 def grafico_coorte(coorte):
@@ -245,7 +253,7 @@ def grafico_recompra(rec, media):
     fig, ax = plt.subplots(figsize=(11, 4.4))
     x = range(len(df))
     temporada = df["coorte"].str[5:].isin(["10", "11", "12"])
-    ax.bar(x, df["pct_voltaram_90d"], color=[MARCA if t else COBALTO for t in temporada], width=0.72)
+    ax.bar(x, df["pct_voltaram_90d"], color=[MARCA if t else PETROLEO for t in temporada], width=0.72)
     for i, v in zip(x, df["pct_voltaram_90d"]):
         ax.text(i, v + 0.8, f"{v:.0f}", ha="center", fontsize=8.5)
     ax.axhline(media, color=TINTA, linewidth=1, linestyle=(0, (3, 3)))
@@ -254,10 +262,10 @@ def grafico_recompra(rec, media):
     ax.set_xticklabels([rotulo_mes(c).replace("/", "\n") for c in df["coorte"]], fontsize=8.5)
     ax.set_ylabel("% que voltou em até 90 dias")
     ax.set_ylim(0, df["pct_voltaram_90d"].max() * 1.2)
-    ax.grid(axis="y", color="#e6e9ed")
+    ax.grid(axis="y", color="#ECE4D8")
     ax.set_axisbelow(True)
     ax.set_title("Clientes novos que voltaram a comprar em até 90 dias, por mês de entrada\n"
-                 "Amarelo: primeira compra de outubro a dezembro de 2010 (fim de ano)")
+                 "Laranja: primeira compra de outubro a dezembro de 2010 (fim de ano)")
     salvar(fig, "recompra_90d.png")
 
 
@@ -265,13 +273,13 @@ def grafico_mensal(mensal):
     df = mensal[mensal["grupo"] == "Todos"]
     fig, ax = plt.subplots(figsize=(11, 4.4))
     x = np.arange(len(df))
-    ax.bar(x, df["receita_recorrentes"] / 1e3, color=COBALTO, width=0.72, label="clientes que já tinham comprado")
+    ax.bar(x, df["receita_recorrentes"] / 1e3, color=PETROLEO, width=0.72, label="clientes que já tinham comprado")
     ax.bar(x, df["receita_novos"] / 1e3, bottom=df["receita_recorrentes"] / 1e3, color=CINZA,
            width=0.72, label="clientes novos no mês")
     ax.set_xticks(x)
     ax.set_xticklabels([rotulo_mes(m).replace("/", "\n") for m in df["mes"]], fontsize=8.5)
     ax.set_ylabel("Receita (£ mil)")
-    ax.grid(axis="y", color="#e6e9ed")
+    ax.grid(axis="y", color="#ECE4D8")
     ax.set_axisbelow(True)
     ax.legend(frameon=False, loc="upper left")
     ax.set_title("Receita por mês, em libras: clientes recorrentes x novos\n"
@@ -283,7 +291,7 @@ def grafico_rfm(rfm):
     df = rfm[rfm["grupo"] == "Todos"].sort_values("pct_receita")
     fig, ax = plt.subplots(figsize=(10, 4.8))
     y = np.arange(len(df))
-    ax.barh(y + 0.19, df["pct_receita"], height=0.36, color=COBALTO, label="% da receita")
+    ax.barh(y + 0.19, df["pct_receita"], height=0.36, color=PETROLEO, label="% da receita")
     ax.barh(y - 0.19, df["pct_clientes"], height=0.36, color=CINZA, label="% dos clientes")
     for i, (c, rr) in enumerate(zip(df["pct_clientes"], df["pct_receita"])):
         ax.text(rr + 0.6, i + 0.19, f"{br(rr)}%", va="center", fontsize=9)
@@ -302,7 +310,7 @@ def grafico_rfm(rfm):
 def grafico_abc(abc, n_a, pct_a):
     df = abc[abc["grupo"] == "Todos"]
     fig, ax = plt.subplots(figsize=(9, 4.8))
-    ax.plot(df["pct_produtos"], df["pct_acumulado"], color=COBALTO, linewidth=2)
+    ax.plot(df["pct_produtos"], df["pct_acumulado"], color=PETROLEO, linewidth=2)
     corte = df[df["classe"] == "A"]["pct_produtos"].max()
     ax.axhline(80, color=TINTA, linewidth=1, linestyle=(0, (3, 3)))
     ax.axvline(corte, color=TINTA, linewidth=1, linestyle=(0, (3, 3)))
@@ -311,7 +319,7 @@ def grafico_abc(abc, n_a, pct_a):
     ax.set_ylabel("% acumulado da receita")
     ax.set_xlim(0, 100)
     ax.set_ylim(0, 102)
-    ax.grid(color="#e6e9ed")
+    ax.grid(color="#ECE4D8")
     ax.set_axisbelow(True)
     ax.set_title("Curva ABC dos produtos (todos os países)")
     salvar(fig, "curva_abc.png")
@@ -319,7 +327,7 @@ def grafico_abc(abc, n_a, pct_a):
 
 def imagem_linkedin(t, rec):
     """Imagem 1080 x 1350 para o post: número grande, a faixa dos 100 e o gráfico que prova."""
-    fig = plt.figure(figsize=(7.2, 9), dpi=150, facecolor="#ECEEE9")
+    fig = plt.figure(figsize=(7.2, 9), dpi=150, facecolor=PAPEL)
     fig.text(0.07, 0.93, "Varejo online do Reino Unido · 2009 a 2011", fontsize=12, color=GRAFITE, weight="bold")
     fig.text(0.07, 0.79, f"{t['pct_90d']}%", fontsize=78, color=TINTA, weight="bold")
     fig.text(0.07, 0.685, "dos clientes novos voltam a comprar\nem até 90 dias", fontsize=19, color=TINTA,
@@ -329,19 +337,19 @@ def imagem_linkedin(t, rec):
              fontsize=11, color=GRAFITE, linespacing=1.35)
     # faixa de 100 clientes
     ax0 = fig.add_axes([0.07, 0.555, 0.86, 0.035])
-    partes = [(float(t["pct_90d_num"]), MARCA), (float(t["pct_depois_num"]), TINTA), (float(t["pct_nunca_num"]), "#C5CBC0")]
+    partes = [(float(t["pct_90d_num"]), MARCA), (float(t["pct_depois_num"]), TINTA), (float(t["pct_nunca_num"]), "#CFC3B2")]
     inicio = 0
     for largura, cor in partes:
-        ax0.barh(0, largura, left=inicio, color=cor, height=1, edgecolor="#ECEEE9", linewidth=2)
+        ax0.barh(0, largura, left=inicio, color=cor, height=1, edgecolor=PAPEL, linewidth=2)
         inicio += largura
     ax0.set_xlim(0, 100)
     ax0.axis("off")
     fig.text(0.07, 0.525, f"De cada 100: {t['pct_90d']} voltaram em 90 dias · {t['pct_depois']} voltaram depois · "
              f"{t['pct_nunca']} não voltaram", fontsize=9.5, color=GRAFITE)
-    ax = fig.add_axes([0.09, 0.13, 0.86, 0.32], facecolor="#ECEEE9")
+    ax = fig.add_axes([0.09, 0.13, 0.86, 0.32], facecolor=PAPEL)
     df = rec[(rec["grupo"] == "Todos") & (rec["coorte"] != "todas")]
     temporada = df["coorte"].str[5:].isin(["10", "11", "12"])
-    ax.bar(range(len(df)), df["pct_voltaram_90d"], color=[MARCA if x else COBALTO for x in temporada], width=0.75)
+    ax.bar(range(len(df)), df["pct_voltaram_90d"], color=[MARCA if x else PETROLEO for x in temporada], width=0.75)
     ax.axhline(float(t["pct_90d_num"]), color=TINTA, linewidth=1, linestyle=(0, (3, 3)))
     rotulos = [rotulo_mes(c) if i % 4 == 0 else "" for i, c in enumerate(df["coorte"])]
     ax.set_xticks(range(len(df)))
@@ -350,7 +358,7 @@ def imagem_linkedin(t, rec):
     ax.tick_params(axis="y", labelsize=9)
     for lado in ("top", "right"):
         ax.spines[lado].set_visible(False)
-    ax.set_title("Por mês da primeira compra (amarelo: outubro a dezembro de 2010)", fontsize=11, loc="left")
+    ax.set_title("Por mês da primeira compra (laranja: outubro a dezembro de 2010)", fontsize=11, loc="left")
     fig.text(0.07, 0.04, "Luan Carvalho · github.com/CarvalhoO3/retencao-clientes-varejo",
              fontsize=11, color=TINTA, weight="bold")
     fig.savefig(PASTA / "linkedin-imagem.png", dpi=150, facecolor=fig.get_facecolor())
@@ -377,6 +385,7 @@ def numeros_do_grupo(r, grupo):
     mensal = r["09_mensal"]
     m = mensal[(mensal["grupo"] == grupo) & (mensal["mes"] >= "2011-01") & (mensal["mes"] <= "2011-11")]
     pct_rec_2011 = 100 * m["receita_recorrentes"].sum() / m["receita"].sum()
+    ic_baixo, ic_alto = intervalo_wilson(int(rt["voltaram_90d"]), int(rt["clientes_novos"]))
     return {
         "clientes": inteiro(g["clientes"]),
         "pedidos": inteiro(g["pedidos"]),
@@ -386,6 +395,8 @@ def numeros_do_grupo(r, grupo):
         "novos_90d": inteiro(rt["clientes_novos"]),
         "voltaram_90d": inteiro(rt["voltaram_90d"]),
         "pct_90d": br(rt["pct_voltaram_90d"]),
+        "pct_90d_ic_baixo": br(ic_baixo),
+        "pct_90d_ic_alto": br(ic_alto),
         "pct_depois": br(rt["pct_voltaram_depois"]),
         "pct_nunca": br(rt["pct_nunca_voltaram"]),
         "pct_90d_num": str(float(rt["pct_voltaram_90d"])),
@@ -459,7 +470,8 @@ def calcular_numeros(r, temporada, regiao):
         f"O Reino Unido tem {t['pct_clientes_uk']}% dos clientes e {t['pct_receita_uk']}% da receita. "
         f"{t['pct_sem_cliente']}% das linhas não têm Customer ID e ficaram fora.",
         f"Recompra: dos {t['novos_90d']} clientes que fizeram a primeira compra de jan/10 a ago/11, "
-        f"{t['pct_90d']}% voltaram a comprar em até 90 dias (em média {t['dias_ate_voltar']} dias depois), "
+        f"{t['pct_90d']}% voltaram a comprar em até 90 dias (intervalo de confiança de 95% de "
+        f"{t['pct_90d_ic_baixo']}% a {t['pct_90d_ic_alto']}%; em média {t['dias_ate_voltar']} dias depois), "
         f"{t['pct_depois']}% voltaram só depois disso e {t['pct_nunca']}% não voltaram até o fim da base. "
         f"Nas coortes de 2010 e 2011, em média {t['pct_mes1']}% compram de novo no mês seguinte ao da entrada.",
         f"Valor de reter: {t['pct_clientes_voltou']}% dos clientes compraram em mais de um dia e eles somam "
@@ -580,7 +592,8 @@ def main():
 
     (RESULTADOS / "numeros.json").write_text(
         json.dumps({"destaques": [
-                        {"numero": f"{t['pct_90d']}%", "texto": "dos clientes novos voltam a comprar em até 90 dias"},
+                        {"numero": f"{t['pct_90d']}%", "texto": "dos clientes novos voltam a comprar em até 90 dias",
+                         "ic95": f"{t['pct_90d_ic_baixo']}% a {t['pct_90d_ic_alto']}%"},
                         {"numero": f"{t['pct_receita_voltou']}%", "texto": f"da receita vem dos {t['pct_clientes_voltou']}% de clientes que voltaram"},
                         {"numero": t["n_a"], "texto": f"de {t['total_produtos']} produtos fazem 80% da receita"}],
                     "texto": t, "por_regiao": por_grupo,
