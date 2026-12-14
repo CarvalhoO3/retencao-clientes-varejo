@@ -1,0 +1,7 @@
+﻿grupo,tipo,clientes,pct_clientes,receita,pct_receita,receita_media,pedidos_medios
+Outros países,Comprou uma vez,153,29.8,103364.05,3.8,675.58,1.0
+Outros países,Voltou,360,70.2,2609241.22,96.2,7247.89,8.4
+Reino Unido,Comprou uma vez,1510,28.4,532022.86,3.9,352.33,1.0
+Reino Unido,Voltou,3812,71.6,13267085.9,96.1,3480.35,8.3
+Todos,Comprou uma vez,1663,28.5,635386.91,3.8,382.07,1.0
+Todos,Voltou,4172,71.5,15876327.12,96.2,3805.45,8.3

@@ -1,0 +1,4 @@
+﻿grupo,primeira_data,ultima_data,linhas,pedidos,clientes,produtos,paises,receita,ticket_medio,receita_por_cliente
+Todos,2009-12-01,2011-12-09,769970,36309,5835,4611,41,16511714.03,454.76,2829.77
+Reino Unido,2009-12-01,2011-12-09,694101,33119,5322,4597,1,13799108.76,416.65,2592.84
+Outros países,2009-12-01,2011-12-09,75869,3190,513,3623,40,2712605.27,850.35,5287.73

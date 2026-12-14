@@ -1,0 +1,8 @@
+﻿motivo,linhas,pct_linhas,valor_libras
+1. Linha duplicada,34335,3.2,431716.87
+2. Cancelamento (fatura C),19104,1.8,-1462050.61
+3. Venda desfeita por cancelamento,6777,0.6,683703.93
+"4. Código de serviço (frete, taxa, ajuste)",4460,0.4,546887.45
+5. Quantidade ou preço <= 0,5964,0.6,0.0
+6. Sem Customer ID,226761,21.2,2575278.9
+7. Mantida (venda a cliente identificado),769970,72.1,16511714.03

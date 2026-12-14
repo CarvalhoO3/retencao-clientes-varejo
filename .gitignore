@@ -1,0 +1,7 @@
+# base baixada da UCI e o banco SQLite montado a partir dela (grandes)
+dados/
+__pycache__/
+.venv/
+linkedin.txt
+linkedin-imagem.png
+prints-v2/
